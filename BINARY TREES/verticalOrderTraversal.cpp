@@ -1,6 +1,8 @@
 #include <bits/stdc++.h>
 using namespace std;
 
+// LC 987
+// Vertical Order Traversal of a Binary Tree: TC O(nlogn) SC O(n)
 struct TreeNode {
     int val;
      TreeNode *left;
@@ -29,9 +31,7 @@ public:
         vector<vector<int>> ans;
         for(auto p : nodes){
             vector<int> col;
-            for(auto a : p.second){
-                col.insert(col.end(), a.second.begin(), a.second.end());
-            }
+            for(auto a : p.second)col.insert(col.end(), a.second.begin(), a.second.end());
             ans.push_back(col);
         }
         return ans;
