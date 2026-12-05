@@ -15,59 +15,69 @@ class Node {
 };
 
 // TC = O(N), SC = O(N)
+
 class Solution {
-  public:
+public:
     unordered_map<Node*, Node*> parent;
     Node* targetNode = NULL;
-    void inorder(Node* root, int target){
-        if(!root) return;
+    void inorder(Node* root, int target) {
+        if(root == NULL) return;
         if(root->data == target) targetNode = root;
+
         if(root->left) parent[root->left] = root;
         inorder(root->left, target);
         if(root->right) parent[root->right] = root;
         inorder(root->right, target);
     }
-    int BFS(Node* target){
+
+    int BFS(Node* start) {
         queue<Node*> q;
-        q.push(target);
         unordered_set<Node*> visited;
-        visited.insert(target);
-        int time = 0;
-        while(!q.empty()){
+
+        q.push(start);
+        visited.insert(start);
+
+        int minTime = 0;
+        while(!q.empty()) {
             int n = q.size();
             bool burned = false;
-            while(n--){
+            while(n--) {
                 Node* curr = q.front();
                 q.pop();
-                
-                // Left
-                if(curr->left && !visited.count(curr->left)){
+
+                // Left child
+                if(curr->left && !visited.count(curr->left)) {
                     burned = true;
                     visited.insert(curr->left);
                     q.push(curr->left);
                 }
-                
-                // Right
-                if(curr->right && !visited.count(curr->right)){
+
+                // Right child
+                if(curr->right && !visited.count(curr->right)) {
                     burned = true;
                     visited.insert(curr->right);
                     q.push(curr->right);
                 }
-                
+
                 // Parent
-                if(parent[curr] && !visited.count(parent[curr])){
+                if(parent.count(curr) &&
+                   !visited.count(parent[curr])) {
                     burned = true;
                     visited.insert(parent[curr]);
                     q.push(parent[curr]);
                 }
             }
-            if(burned == true) time++;
+
+            if(burned) minTime++;
         }
-        return time;
-    } 
-    
+
+        return minTime;
+    }
+
     int minTime(Node* root, int target) {
+        targetNode = NULL;
         inorder(root, target);
+        if(targetNode == NULL) return 0;
         return BFS(targetNode);
     }
 };
